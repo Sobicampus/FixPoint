@@ -69,6 +69,8 @@ public class Main {
             System.out.println("2. Add service");
             System.out.println("3. Edit service");
             System.out.println("4. Remove service");
+            System.out.println("5. View all jobs");
+            System.out.println("6. Search and update job");
             System.out.println("0. Log out");
 
             switch (ask("Choice: ")) {
@@ -76,6 +78,8 @@ public class Main {
                 case "2" -> addService();
                 case "3" -> editService();
                 case "4" -> removeService();
+                case "5" -> new JobMenu(input, shop).viewAll();
+                case "6" -> new JobMenu(input, shop).searchAndUpdate();
                 case "0" -> { return; }
                 default -> System.out.println("Invalid choice.");
             }
