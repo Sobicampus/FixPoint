@@ -123,7 +123,8 @@ public class Main {
         Customer customer = shop.findCustomer(username, password);
         if (customer != null) {
             System.out.println("Welcome, " + customer.getName() + "!");
-            showServices();
+            new CustomerMenu(input,shop, customer).run();
+
         } else {
             System.out.println("Wrong username or password.");
         }
