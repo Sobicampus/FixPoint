@@ -6,6 +6,7 @@ import java.util.Scanner;
 public class Main {
     private static final Scanner input = new Scanner(System.in);
     private static final RepairShop shop = new RepairShop();
+    private static int failedLogins = 0;
 
     public static void main(String[] args) {
         while (true) {
@@ -17,7 +18,9 @@ public class Main {
             switch (ask("Choice: ")) {
                 case "1" -> adminLogin();
                 case "2" -> customerLogin();
-                case "0" -> { return; }
+                case "0" -> {
+                    return;
+                }
                 default -> System.out.println("Invalid choice.");
             }
         }
@@ -28,7 +31,9 @@ public class Main {
         return input.nextLine().trim();
     }
 
-    /** Repeats the question until a number in range is typed. */
+    /**
+     * Repeats the question until a number in range is typed.
+     */
     private static int askNumber(String prompt, int min, int max) {
         while (true) {
             try {
@@ -51,6 +56,18 @@ public class Main {
         return name;
     }
 
+    /**
+     * Closes the program after three wrong logins.
+     */
+    private static void loginFailed() {
+        failedLogins++;
+        System.out.println("Wrong username or password.");
+        if (failedLogins >= 3) {
+            System.out.println("Too many wrong attempts. Closing.");
+            System.exit(0);
+        }
+    }
+
     private static void adminLogin() {
         String username = ask("Username: ");
         String password = ask("Password: ");
@@ -58,7 +75,7 @@ public class Main {
             System.out.println("Welcome, Admin!");
             adminMenu();
         } else {
-            System.out.println("Wrong username or password.");
+            loginFailed();
         }
     }
 
@@ -80,7 +97,9 @@ public class Main {
                 case "4" -> removeService();
                 case "5" -> new JobMenu(input, shop).viewAll();
                 case "6" -> new JobMenu(input, shop).searchAndUpdate();
-                case "0" -> { return; }
+                case "0" -> {
+                    return;
+                }
                 default -> System.out.println("Invalid choice.");
             }
         }
@@ -127,10 +146,10 @@ public class Main {
         Customer customer = shop.findCustomer(username, password);
         if (customer != null) {
             System.out.println("Welcome, " + customer.getName() + "!");
-            new CustomerMenu(input,shop, customer).run();
+            new CustomerMenu(input, shop, customer).run();
 
         } else {
-            System.out.println("Wrong username or password.");
+            loginFailed();
         }
     }
 
