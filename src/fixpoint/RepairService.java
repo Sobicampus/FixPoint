@@ -11,16 +11,34 @@ public class RepairService {
         this.estimatedDays = estimatedDays;
     }
 
-    public String getName() { return name; }
-    public int getCharge() { return charge; }
-    public int getEstimatedDays() { return estimatedDays; }
+    public String getName() {
+        return name;
+    }
 
-    public void setName(String name) { this.name = name; }
-    public void setCharge(int charge) { this.charge = charge; }
-    public void setEstimatedDays(int days) { this.estimatedDays = days; }
+    public int getCharge() {
+        return charge;
+    }
+
+    public int getEstimatedDays() {
+        return estimatedDays;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setCharge(int charge) {
+        this.charge = charge;
+    }
+
+    public void setEstimatedDays(int days) {
+        this.estimatedDays = days;
+    }
 
     @Override
     public String toString() {
-        return name + " - LKR " + charge + " (" + estimatedDays + " days)";
+        String unit = (estimatedDays == 1) ? "day" : "days";
+        return name + " - LKR " + charge + " (" + estimatedDays + " " + unit + ")";
     }
 }
+
