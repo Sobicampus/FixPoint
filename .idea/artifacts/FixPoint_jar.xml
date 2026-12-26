@@ -1,0 +1,8 @@
+<component name="ArtifactManager">
+  <artifact type="jar" name="FixPoint:jar">
+    <output-path>$PROJECT_DIR$/out/artifacts/FixPoint_jar</output-path>
+    <root id="archive" name="FixPoint.jar">
+      <element id="module-output" name="FixPoint" />
+    </root>
+  </artifact>
+</component>
