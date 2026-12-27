@@ -76,7 +76,7 @@ public class CustomerMenu {
             devices.add(device);
         } while (ask("Add another device? (y/n): ").equalsIgnoreCase("y"));
 
-        showBill(devices);
+        displayBill(devices);
         if (ask("Confirm booking? (y/n): ").equalsIgnoreCase("y")) {
             int jobNumber = 1001 + shop.getJobs().size();
             shop.getJobs().add(new RepairJob(jobNumber, customer, devices));
@@ -124,7 +124,7 @@ public class CustomerMenu {
         }
     }
 
-    private void showBill(List<Device> devices) {
+    private void displayBill(List<Device> devices) {
         int total = 0;
         System.out.println("\n--- Repair Bill ---");
         for (Device device : devices) {

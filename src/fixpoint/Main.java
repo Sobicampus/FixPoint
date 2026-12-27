@@ -155,6 +155,7 @@ public class Main {
 
     private static void showServices() {
         List<RepairService> services = shop.getServices();
+        shop.
         for (int i = 0; i < services.size(); i++) {
             System.out.println((i + 1) + ". " + services.get(i));
         }
