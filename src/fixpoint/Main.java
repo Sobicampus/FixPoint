@@ -73,6 +73,7 @@ public class Main {
         String password = ask("Password: ");
         if (shop.isAdmin(username, password)) {
             System.out.println("Welcome, Admin!");
+            failedLogins = 0;
             adminMenu();
         } else {
             loginFailed();
@@ -146,6 +147,7 @@ public class Main {
         Customer customer = shop.findCustomer(username, password);
         if (customer != null) {
             System.out.println("Welcome, " + customer.getName() + "!");
+            failedLogins = 0;
             new CustomerMenu(input, shop, customer).run();
 
         } else {
