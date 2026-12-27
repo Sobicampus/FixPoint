@@ -50,8 +50,9 @@ public class Main {
 
     private static String askName() {
         String name = ask("Service name: ");
-        while (name.isEmpty()) {
-            name = ask("Name cannot be empty. Service name: ");
+        // needs at least one letter, and no commas or other symbols
+        while (!name.matches("(?=.*[A-Za-z])[A-Za-z0-9 ()&/-]+")) {
+            name = ask("Use letters, not commas. Service name: ");
         }
         return name;
     }
