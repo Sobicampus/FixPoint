@@ -60,6 +60,7 @@ public class CustomerMenu {
         }
     }
 
+    // Lets the customer add devices and services, shows the bill, then books the job
     private void bookRepair() {
         if (shop.getServices().isEmpty()) {
             System.out.println("No services are available.");
